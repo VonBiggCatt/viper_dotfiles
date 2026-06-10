@@ -1,0 +1,85 @@
+configuration {
+	modi: "drun";
+	font: "JetBrainsMono Nerd Font 12";
+	show-icons: false;
+	terminal: "kitty";
+	icon-theme: "Papirus-Dark";
+	drun-display-format: "{name}";
+	display-drun: "drun: ";
+  timeout {
+      action: "kb-cancel";
+      delay:  0;
+  }
+  filebrowser {
+      directories-first: true;
+      sorting-method:    "name";
+  }
+}
+
+@theme "/dev/null"
+@import "~/.config/rofi/colors.rasi"
+
+* {
+    bg: @surface-container-lowest;
+    bg-alt: @surface-container;
+    fg: @on-surface;
+    accent: @primary;
+
+    background-color: rgba(15, 13, 18, 0.85);
+
+    color: @fg;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    width: 385px;
+    border: 1px solid;
+    border-color: rgba(203, 196, 207, 0.08);
+    border-radius: 0px;
+}
+
+inputbar {
+    children: [prompt, entry];
+    border: 0 0 1px 0;
+    border-color: @outline-variant;
+    margin: 10px;
+    padding: 0 0 6px 0;
+}
+
+prompt {
+    text-color: @accent;
+    font: "JetBrainsMono Nerd Font Bold 16";
+}
+
+entry {
+    background-color: @bg;
+    text-color: @fg;
+    border: 0;
+}
+
+listview {
+    background-color: @bg;
+    columns: 1;
+    lines: 5;
+    margin: 6px 10px 10px 10px;
+}
+
+element {
+    padding: 6px 10px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: rgba(212, 187, 252, 0);
+}
+
+element-text selected {
+    color: @primary;
+}

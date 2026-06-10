@@ -1,0 +1,24 @@
+# ── Monitor Configuration ─────────────────────────────────
+# Adjust to match your display setup
+# Run `swaymsg -t get_outputs` to list connected outputs
+
+output * {
+    bg ~/.config/sway/current_wallpaper fill
+    scale 1
+}
+
+# Stacked layout: main monitor (DP-1, HP) at origin; second (DP-3, Acer) below.
+#
+# Raw XWayland fullscreen games can't have a negative X11 root origin, so a
+# monitor at negative coords shifts the whole coordinate space and clicks in
+# games land in the wrong place. We're testing whether running the game inside
+# gamescope (its own nested compositor at 0,0) isolates it from sway's layout
+# and makes the negative-Y position safe again.
+#
+# If clicks break in-game, revert: comment the -1440 line and uncomment the
+# 0,1440 (below) line, then reload sway + restart the game.
+output DP-1 mode 2560x1440@164.834Hz position 0,0 adaptive_sync on
+# Acer below DP-1, all-positive coords (known good; negative-Y breaks XWayland clicks):
+output DP-3 mode 2560x1440@165.002Hz position 0,1440
+# Negative-Y variant (BROKEN — shifts XWayland coordinate space, breaks in-game clicks):
+# output DP-3 mode 2560x1440@165.002Hz position 0,-1440

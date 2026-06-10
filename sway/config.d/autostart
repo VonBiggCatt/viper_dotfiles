@@ -1,0 +1,41 @@
+# ── Autostart Applications ────────────────────────────────
+
+# Propagate the Wayland session env to the systemd user manager and the D-Bus
+# activation environment. Without this, D-Bus-activated services (notably
+# xdg-desktop-portal-gtk) start with no WAYLAND_DISPLAY, crash with "cannot open
+# display", and never report the dark color-scheme — leaving GTK4/libadwaita
+# apps stuck in light mode. Restart the portal so backends re-activate cleanly.
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE && systemctl --user reset-failed xdg-desktop-portal-gtk.service 2>/dev/null; systemctl --user restart xdg-desktop-portal.service
+
+# Bridge legacy XEmbed (X11) tray icons into the SNI protocol Waybar's tray uses.
+# Without this, only apps that natively speak StatusNotifierItem (e.g. nm-applet)
+# appear in the tray; XEmbed-only apps stay invisible.
+exec xembedsniproxy
+
+exec nm-applet
+exec waybar
+exec python3 ~/.config/waybar/scripts/lyrics-daemon.py
+exec swaync
+exec swayosd-server >/dev/null 2>&1
+exec wl-paste --watch cliphist store
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec swayidle -w \
+    timeout 1700 'swaylock -f' \
+    timeout 1800 'swaymsg "output * dpms off"' \
+    resume 'swaymsg "output * dpms on"' \
+    timeout 10800 'systemctl suspend' \
+    before-sleep 'swaylock -f'
+# Wait for mpd to be reachable before starting mpd-dependent helpers, otherwise
+# they fire before mpd.service is listening and die (breaking MPRIS/media keys
+# and song notifications). Bounded to ~30s so a missing mpd can't hang forever.
+exec sh -c 'for i in $(seq 1 60); do mpc status >/dev/null 2>&1 && break; sleep 0.5; done; mpc idleloop player | while read -r _; do ~/.config/rmpc/notify; done'
+exec sh -c 'for i in $(seq 1 60); do mpc status >/dev/null 2>&1 && break; sleep 0.5; done; exec mpd-mpris'
+exec numlockx on
+
+# Set wallpaper
+exec_always bash -c 'pkill swaybg; swaybg -i ~/.config/sway/current_wallpaper -m fill &'
+
+# Launch apps into specific workspaces
+# exec swaymsg 'workspace 1; exec zen-browser --new-window'
+# exec swaymsg 'workspace 2; exec kitty'
+# exec swaymsg 'workspace 9; exec kitty --class kittypad -e rmpc'

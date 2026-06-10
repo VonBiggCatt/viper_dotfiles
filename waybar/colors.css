@@ -1,0 +1,120 @@
+/*** Matugen Waybar Enhanced Template ***/
+
+/* Base Colors */
+
+@define-color background #10131a;
+
+@define-color error #ffb4ab;
+
+@define-color error_container #93000a;
+
+@define-color inverse_on_surface #2d3038;
+
+@define-color inverse_primary #4b6722;
+
+@define-color inverse_surface #e0e2ec;
+
+@define-color on_background #e0e2ec;
+
+@define-color on_error #690005;
+
+@define-color on_error_container #ffdad6;
+
+@define-color on_primary #213600;
+
+@define-color on_primary_container #cdee99;
+
+@define-color on_primary_fixed #121f00;
+
+@define-color on_primary_fixed_variant #354e0b;
+
+@define-color on_secondary #45263d;
+
+@define-color on_secondary_container #ffd7f0;
+
+@define-color on_secondary_fixed #2d1127;
+
+@define-color on_secondary_fixed_variant #5d3c54;
+
+@define-color on_surface #e0e2ec;
+
+@define-color on_surface_variant #c1c6d6;
+
+@define-color on_tertiary #173059;
+
+@define-color on_tertiary_container #d7e2ff;
+
+@define-color on_tertiary_fixed #001a40;
+
+@define-color on_tertiary_fixed_variant #2f4671;
+
+@define-color outline #8b909f;
+
+@define-color outline_variant #414753;
+
+@define-color primary #b1d180;
+
+@define-color primary_container #354e0b;
+
+@define-color primary_fixed #cdee99;
+
+@define-color primary_fixed_dim #b1d180;
+
+@define-color scrim #000000;
+
+@define-color secondary #e6bad7;
+
+@define-color secondary_container #5d3c54;
+
+@define-color secondary_fixed #ffd7f0;
+
+@define-color secondary_fixed_dim #e6bad7;
+
+@define-color shadow #000000;
+
+@define-color source_color #668bb1;
+
+@define-color surface #10131a;
+
+@define-color surface_bright #363941;
+
+@define-color surface_container #1d2027;
+
+@define-color surface_container_high #272a31;
+
+@define-color surface_container_highest #32353c;
+
+@define-color surface_container_low #191c22;
+
+@define-color surface_container_lowest #0b0e15;
+
+@define-color surface_dim #10131a;
+
+@define-color surface_tint #b1d180;
+
+@define-color surface_variant #414753;
+
+@define-color tertiary #b0c7f8;
+
+@define-color tertiary_container #2f4671;
+
+@define-color tertiary_fixed #d7e2ff;
+
+@define-color tertiary_fixed_dim #b0c7f8;
+
+
+/* Transparency Layers */
+@define-color surface-alpha rgba(16, 19, 26, 0.85);
+@define-color surface-light #272a31;
+@define-color surface-dark #191c22;
+
+/* Accent */
+@define-color accent #b1d180;
+@define-color accent-soft #354e0b;
+
+/* Text */
+@define-color text #e0e2ec;
+@define-color text-dim #c1c6d6;
+
+/* Border */
+@define-color border #414753;

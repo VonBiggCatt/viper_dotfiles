@@ -1,0 +1,201 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║                    Sway Configuration                     ║
+# ║        Converted from yugg755i/dotfiles (Hyprland)        ║
+# ╚═══════════════════════════════════════════════════════════╝
+
+# ── Modifier ──────────────────────────────────────────────
+set $mod Mod4
+
+# ── Programs ──────────────────────────────────────────────
+set $terminal kitty
+set $filemanager nemo
+set $menu rofi -show drun -theme ~/.config/rofi/config.rasi
+set $browser_private flatpak run app.zen_browser.zen --private-window
+set $browser flatpak run app.zen_browser.zen
+
+# ── Font ──────────────────────────────────────────────────
+font pango:JetBrainsMono Nerd Font 10
+
+# ── Cursor ────────────────────────────────────────────────
+seat seat0 xcursor_theme Bibata-Modern-Ice 24
+
+# ── Environment ───────────────────────────────────────────
+set $XCURSOR_THEME Bibata-Modern-Ice
+set $XCURSOR_SIZE 24
+
+# ── Gaps & Borders ────────────────────────────────────────
+gaps inner 5
+gaps outer 5
+default_border pixel 1
+default_floating_border pixel 1
+smart_borders on
+smart_gaps off
+
+# ── Focus ─────────────────────────────────────────────────
+focus_follows_mouse yes
+mouse_warping output
+
+# ── Includes ──────────────────────────────────────────────
+include config.d/*
+
+# ══════════════════════════════════════════════════════════
+#                      KEYBINDINGS
+# ══════════════════════════════════════════════════════════
+
+# ── Application Launchers ─────────────────────────────────
+bindsym $mod+Return exec $terminal
+bindsym $mod+w exec $browser
+bindsym $mod+Shift+w exec $browser_private
+bindsym $mod+e exec $filemanager
+bindsym $mod+m exec $terminal --class kittypad -e rmpc
+bindsym $mod+d exec $menu
+bindsym $mod+v exec bash -c 'cliphist list | rofi -dmenu -i -theme ~/.config/rofi/config.rasi | cliphist decode | wl-copy'
+bindsym $mod+Shift+Mod1+w exec $terminal -e nmtui
+bindsym $mod+t exec $terminal -e btop
+bindsym $mod+Ctrl+w exec $terminal --class floatterm -e impala
+bindsym $mod+Shift+b exec $terminal --class floatterm -e bluetui
+bindsym $mod+n exec swaync-client -t
+bindsym $mod+p exec localsend
+bindsym $mod+Shift+v exec $terminal --class kittypad -e nvim
+
+# ── Scratchpad ────────────────────────────────────────────
+bindsym $mod+grave scratchpad show
+bindsym $mod+Shift+grave move scratchpad
+
+# ── Power Menu ────────────────────────────────────────────
+bindsym $mod+x exec bash ~/.config/rofi/powermenu.sh
+
+# ── Wallpapers & Theming ─────────────────────────────────
+bindsym $mod+Shift+s exec bash ~/.config/rofi/wallpaper.sh
+bindsym $mod+Shift+a exec bash ~/.config/sway/scripts/toggle-mode.sh
+bindsym $mod+Mod1+Shift+s exec bash ~/.config/rofi/vwallpaper.sh
+bindsym $mod+Mod1+Shift+a exec bash ~/.config/rofi/matugen-theme.sh
+
+# ── Power Modes ───────────────────────────────────────────
+bindsym $mod+Shift+p exec bash ~/.config/rofi/power-mode.sh
+
+# ── Media / Fn Keys ──────────────────────────────────────
+bindsym --locked XF86AudioRaiseVolume exec swayosd-client --max-volume 153 --output-volume raise
+bindsym --locked XF86AudioLowerVolume exec swayosd-client --output-volume lower
+bindsym --locked XF86AudioMute exec swayosd-client --output-volume mute-toggle
+bindsym --locked XF86MonBrightnessUp exec swayosd-client --brightness raise
+bindsym --locked XF86MonBrightnessDown exec swayosd-client --brightness lower
+bindsym --locked XF86AudioMicMute exec bash -c 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then notify-send "Mic Muted"; else notify-send "Mic Unmuted"; fi'
+bindsym XF86RFKill exec bash -c 'STATE=$(nmcli radio wifi); if [ "$STATE" = "enabled" ]; then nmcli radio wifi off && notify-send "Airplane Mode ON"; else nmcli radio wifi on && notify-send "Airplane Mode OFF"; fi'
+bindsym --locked XF86AudioPlay exec "playerctl --player=mpd,%any play-pause"
+bindsym --locked XF86AudioPause exec "playerctl --player=mpd,%any pause"
+bindsym --locked XF86AudioNext exec "playerctl --player=mpd,%any next"
+bindsym --locked XF86AudioPrev exec "playerctl --player=mpd,%any previous"
+bindsym XF86Calculator exec qalculate-gtk
+
+# ── Window Management ────────────────────────────────────
+bindsym $mod+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+f fullscreen toggle
+bindsym $mod+Shift+t exec bash ~/.config/sway/scripts/keybind-help.sh
+
+# ── Focus Navigation ─────────────────────────────────────
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# ── Window Movement ──────────────────────────────────────
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# ── Monitor Focus ────────────────────────────────────────
+bindsym $mod+Ctrl+Left focus output left
+bindsym $mod+Ctrl+Right focus output right
+bindsym $mod+Ctrl+h focus output left
+bindsym $mod+Ctrl+j focus output down
+bindsym $mod+Ctrl+k focus output up
+bindsym $mod+Ctrl+l focus output right
+
+# ── Move Window to Monitor ───────────────────────────────
+bindsym $mod+Shift+Ctrl+Left move container to output left
+bindsym $mod+Shift+Ctrl+Down move container to output down
+bindsym $mod+Shift+Ctrl+Up move container to output up
+bindsym $mod+Shift+Ctrl+Right move container to output right
+bindsym $mod+Shift+Ctrl+h move container to output left
+bindsym $mod+Shift+Ctrl+j move container to output down
+bindsym $mod+Shift+Ctrl+k move container to output up
+bindsym $mod+Shift+Ctrl+l move container to output right
+
+# ── Workspace Navigation ─────────────────────────────────
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+
+bindsym $mod+Page_Down workspace next
+bindsym $mod+Page_Up workspace prev
+bindsym $mod+u workspace next
+bindsym $mod+i workspace prev
+
+# ── Move Window to Workspace ─────────────────────────────
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+
+bindsym $mod+Shift+Page_Down move container to workspace next
+bindsym $mod+Shift+Page_Up move container to workspace prev
+bindsym $mod+Shift+u move container to workspace next
+bindsym $mod+Shift+i move container to workspace prev
+
+# ── Mouse Wheel Workspace ────────────────────────────────
+bindsym --whole-window $mod+button4 workspace prev
+bindsym --whole-window $mod+button5 workspace next
+
+# ── Layout ────────────────────────────────────────────────
+bindsym $mod+r layout toggle split
+bindsym $mod+bracketleft splith
+bindsym $mod+bracketright splitv
+bindsym $mod+backslash layout tabbed
+bindsym $mod+Shift+backslash layout stacking
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# ── Resize ────────────────────────────────────────────────
+bindsym $mod+minus resize shrink width 100 px
+bindsym $mod+equal resize grow width 100 px
+bindsym $mod+Shift+minus resize shrink height 100 px
+bindsym $mod+Shift+equal resize grow height 100 px
+
+# ── Mouse Drag / Resize ──────────────────────────────────
+floating_modifier $mod normal
+
+# ── System Controls ───────────────────────────────────────
+bindsym $mod+Mod1+Ctrl+l exec swaylock
+bindsym $mod+Shift+c reload
+
+# ── Screenshots ───────────────────────────────────────────
+bindsym Print exec bash -c 'grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/Screenshot-$(date +%F_%T).png | wl-copy --type image/png && notify-send "Screenshot copied + saved"'
+bindsym Shift+Print exec bash -c 'grim - | tee ~/Pictures/Screenshots/Screenshot-$(date +%F_%T).png | wl-copy --type image/png && notify-send "Copied + saved screenshot"'
+
+# ── File Search ───────────────────────────────────────────
+bindsym $mod+Ctrl+f exec $terminal -e bash -c 'fd . ~ | fzf | xargs -r xdg-open'
+
+# ── DPMS Toggle ───────────────────────────────────────────
+bindsym $mod+Ctrl+grave exec swaymsg "output * dpms toggle"

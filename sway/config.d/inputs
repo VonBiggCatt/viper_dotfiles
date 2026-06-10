@@ -1,0 +1,23 @@
+# ── Keyboard ──────────────────────────────────────────────
+input type:keyboard {
+    xkb_layout us
+    repeat_delay 300
+    repeat_rate 50
+}
+
+# ── Touchpad ──────────────────────────────────────────────
+input type:touchpad {
+    natural_scroll disabled
+    tap enabled
+    dwt enabled
+    drag_lock enabled
+    scroll_factor 0.5
+    accel_profile flat
+    pointer_accel 0.8
+}
+
+# ── Mouse ─────────────────────────────────────────────────
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0.8
+}

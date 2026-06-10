@@ -1,0 +1,40 @@
+#!/usr/bin/env sh
+
+# Song-change notification with album art.
+# Self-contained: works when driven by `mpc idleloop` (Sway autostart) and
+# still works if invoked by rmpc's on_song_change hook (ARTIST/TITLE in env).
+
+# Directory where to store temporary data
+TMP_DIR="/tmp/rmpc"
+mkdir -p "$TMP_DIR"
+
+# Where to temporarily store the album art received from rmpc
+ALBUM_ART_PATH="$TMP_DIR/notification_cover"
+
+# Path to fallback album art if no album art is found by rmpc/mpd
+DEFAULT_ALBUM_ART_PATH="$TMP_DIR/default_album_art.jpg"
+
+# Fall back to querying mpd directly when not invoked by rmpc (env vars unset)
+ARTIST="${ARTIST:-$(mpc current -f %artist%)}"
+TITLE="${TITLE:-$(mpc current -f %title%)}"
+current="$ARTIST - $TITLE"
+
+# Nothing playing (stopped / empty queue)
+[ "$current" = " - " ] && exit 0
+
+# Only notify when the song actually changes — `mpc idleloop player` also fires
+# on play/pause/seek, which should not re-notify.
+cache="$TMP_DIR/last_song"
+if [ -f "$cache" ] && [ "$(cat "$cache")" = "$current" ]; then
+    exit 0
+fi
+echo "$current" > "$cache"
+
+# Save album art of the currently playing song to a file
+if ! rmpc albumart --output "$ALBUM_ART_PATH"; then
+    # Use default album art if rmpc returns non-zero exit code
+    ALBUM_ART_PATH="${DEFAULT_ALBUM_ART_PATH}"
+fi
+
+# Send the notification
+notify-send -u low -t 2000 -i "${ALBUM_ART_PATH}" "Now Playing" "$current"

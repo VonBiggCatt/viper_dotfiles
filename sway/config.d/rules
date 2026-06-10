@@ -1,0 +1,21 @@
+# ── Window Rules ──────────────────────────────────────────
+
+# Floating windows
+for_window [app_id="floatterm"] floating enable, resize set 800 600, move position center
+for_window [app_id="kittypad"] floating enable, resize set 1700 900, move position center
+for_window [title="Picture-in-Picture"] floating enable, resize set 600 350
+for_window [app_id="battery-popup"] floating enable, resize set 500 300, move position center
+
+# Suppress maximize
+for_window [app_id=".*"] inhibit_idle none
+
+# SwayNC square corners
+for_window [app_id="swaync-control-center"] border none
+
+# Opacity (requires sway compiled with wlr_scene)
+# for_window [app_id=".*"] opacity 0.92
+# for_window [app_id=".*"] opacity set 0.88
+
+# Assign workspaces
+# for_window [app_id="zen-browser"] move to workspace 1
+# for_window [app_id="kitty"] move to workspace 2
